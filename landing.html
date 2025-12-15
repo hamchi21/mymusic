@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>欢迎 - 音乐收藏馆</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #9eb384, #cedebd);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 茶叶漂浮效果 */
+        .tea-leaf {
+            position: absolute;
+            background: #435334;
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: floatLeaf 12s infinite ease-in-out;
+        }
+        
+        .tea-leaf:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+            transform: rotate(30deg);
+        }
+        
+        .tea-leaf:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 3s;
+            transform: rotate(45deg);
+        }
+        
+        .tea-leaf:nth-child(3) {
+            width: 50px;
+            height: 50px;
+            top: 40%;
+            right: 25%;
+            animation-delay: 6s;
+            transform: rotate(60deg);
+        }
+        
+        @keyframes floatLeaf {
+            0%, 100% { transform: translateY(0) rotate(30deg); }
+            50% { transform: translateY(-25px) rotate(45deg); }
+        }
+        
+        /* 主卡片 */
+        .welcome-card {
+            background: rgba(250, 241, 228, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 50px 45px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(67, 83, 52, 0.15);
+            border: 1px solid rgba(206, 222, 189, 0.5);
+            max-width: 480px;
+            width: 100%;
+            animation: slideUp 0.6s ease;
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .music-icon {
+            font-size: 64px;
+            color: #435334;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #435334, #9eb384);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h1 {
+            font-size: 34px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .enter-btn {
+            background: linear-gradient(135deg, #9eb384, #435334);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(67, 83, 52, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(67, 83, 52, 0.25);
+        }
+        
+        .enter-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .enter-btn i {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+        
+        .enter-btn:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* 茶叶纹路 */
+        .tea-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.05;
+            background-image: radial-gradient(#435334 2px, transparent 2px);
+            background-size: 30px 30px;
+            border-radius: 20px;
+        }
+        
+        .footer-tip {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 2px dashed #cedebd;
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 35px 25px;
+            }
+            
+            h1 {
+                font-size: 28px;
+                margin-bottom: 20px;
+            }
+            
+            .enter-btn {
+                padding: 14px 35px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 茶叶漂浮背景 -->
+    <div class="tea-leaf"></div>
+    <div class="tea-leaf"></div>
+    <div class="tea-leaf"></div>
+    
+    <!-- 主卡片 -->
+    <div class="welcome-card">
+        <!-- 茶叶纹路背景 -->
+        <div class="tea-pattern"></div>
+        
+        <div class="music-icon">
+            <i class="fas fa-music"></i>
+        </div>
+        
+        <h1>欢迎来到音乐收藏馆</h1>
+        
+        <!-- 进入按钮 -->
+        <button class="enter-btn" onclick="location.href='index.html'">
+            <span>开始旅程</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <!-- 底部提示 -->
+        <div class="footer-tip">
+            新用户请先注册账号
+        </div>
+    </div>
+</body>
+</html>
